@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://klbha779-source.github.io/iraqi-restaurants-bars/sitemap.xml

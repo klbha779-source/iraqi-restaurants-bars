@@ -1,0 +1,59 @@
+<!-- ============================================ -->
+<!-- ANALYTICS — Iraqi Restaurants & Bars         -->
+<!-- Include this before </body> of index.html    -->
+<!-- ============================================ -->
+
+<!-- Google Analytics 4 (GA4) -->
+<!-- Replace G-XXXXXXXXXX with your actual Measurement ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX', {
+    'anonymize_ip': true,
+    'cookie_flags': 'SameSite=None;Secure'
+  });
+
+  // Custom event: restaurant view
+  function trackRestaurantView(restaurantName) {
+    gtag('event', 'restaurant_view', {
+      'restaurant_name': restaurantName,
+      'event_category': 'engagement'
+    });
+  }
+
+  // Custom event: drink search
+  function trackDrinkSearch(query, resultsCount) {
+    gtag('event', 'drink_search', {
+      'search_term': query,
+      'results_count': resultsCount,
+      'event_category': 'engagement'
+    });
+  }
+
+  // Custom event: theme toggle
+  function trackThemeToggle(theme) {
+    gtag('event', 'theme_toggle', {
+      'theme': theme,
+      'event_category': 'preferences'
+    });
+  }
+
+  // Custom event: filter usage
+  function trackFilterUsage(filterType, value) {
+    gtag('event', 'filter_usage', {
+      'filter_type': filterType,
+      'filter_value': value,
+      'event_category': 'engagement'
+    });
+  }
+</script>
+
+<!-- Web Vitals tracking -->
+<script type="module">
+  import {onCLS, onFID, onLCP} from 'https://unpkg.com/web-vitals@3?module';
+  onCLS(console.log);
+  onFID(console.log);
+  onLCP(console.log);
+</script>
